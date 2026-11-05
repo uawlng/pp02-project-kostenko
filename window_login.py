@@ -5,7 +5,6 @@ class LoginWindow(QWidget):
     def __init__(self, db):
         super().__init__()
         self.db = db
-        
         self.setWindowTitle("Авторизация")
         self.resize(300, 200)
         
@@ -27,9 +26,8 @@ class LoginWindow(QWidget):
     def check_login(self):
         login = self.login_input.text().strip()
         
-        # Пустой логин 
         if not login:
-            QMessageBox.warning(self, "Ошибка", "Введите логин!")
+            QMessageBox.critical(self, "Ошибка", "Введите логин!")
             return
             
         conn = self.db.get_connection()
@@ -39,18 +37,25 @@ class LoginWindow(QWidget):
             
         try:
             cursor = conn.cursor()
-            cursor.execute("SELECT user_id, role_id, last_name, first_name FROM users WHERE login = %s", (login,))
+            cursor.execute("SELECT user_id, role_id, last_name, first_name, middle_name FROM users WHERE login = %s", (login,))
             result = cursor.fetchone()
             cursor.close()
             self.db.release_connection(conn)
             
-            if result is None:
-                QMessageBox.warning(self, "Ошибка", "Пользователь не найден!")
+            if not result:
+                QMessageBox.critical(self, "Ошибка", "Пользователь не найден!")
                 return
             
             self.user_id = result[0]
             self.role_id = result[1]
-            self.full_name = f"{result[2]} {result[3]}"
+            last_name = result[2]
+            first_name = result[3]
+            middle_name = result[4]
+            
+            if middle_name:
+                self.full_name = f"{last_name} {first_name} {middle_name}"
+            else:
+                self.full_name = f"{last_name} {first_name}"
             
             from main import MainWindow
             self.main_window = MainWindow(role_id=self.role_id, full_name=self.full_name, db=self.db)
@@ -59,4 +64,3 @@ class LoginWindow(QWidget):
             
         except Exception as e:
             QMessageBox.critical(self, "Ошибка БД", str(e))
-            self.db.release_connection(conn)
