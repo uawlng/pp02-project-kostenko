@@ -1103,12 +1103,15 @@ class MainWindow(QMainWindow):
                 self.list_layout.addWidget(create_card(product, self))
 
     def setup_role_interface(self):
+        # Сначала скрываем ВСЕ кнопки
         self.orders_button.hide()
         self.order_button.hide()
         self.add_order_button.hide()
         self.add_order_button_adm.hide()
         self.edit_order_button.hide()
         self.delete_order_button.hide()
+        
+        # Настраиваем роли
         if self.role_id == 1:
             self.orders_button.show()
             self.add_order_button_adm.show()
@@ -1122,6 +1125,7 @@ class MainWindow(QMainWindow):
             self.role_stack.setCurrentIndex(0)
             self.title_label.setText("Сад и огород — Менеджер")
         elif self.role_id == 3:
+            # Клиенту НЕ показываем кнопку "Заказы", только корзину
             self.order_button.show()
             self.title_label.setText("Сад и огород — Клиент")
         else:
