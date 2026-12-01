@@ -1,6 +1,6 @@
 import psycopg
 
-def calculate_price_sad_ogorod(item_id, base_price):
+def calculate_price(item_id, base_price):
     if not isinstance(item_id, int):
         print("Ошибка: item_id должен быть целым числом")
         return None, None
@@ -69,7 +69,7 @@ def calculate_price_sad_ogorod(item_id, base_price):
 if __name__ == "__main__":
     print(" Домашнее задание: доработанная функция")
     
-    price, discount = calculate_price_sad_ogorod(1, 1000)
+    price, discount = calculate_price(1, 1000)
     print(f"Итоговая цена: {price}, Скидка: {discount}\n")
     
-    calculate_price_sad_ogorod(99999, 1000)
+    calculate_price(99999, 1000)
