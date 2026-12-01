@@ -1071,7 +1071,14 @@ class MainWindow(QMainWindow):
 
     def go_back(self):
         current_index = self.stacked_widget.currentIndex()
-        if current_index > 0:
+        try:
+            role = int(self.role_id) if self.role_id is not None else 0
+        except ValueError:
+            role = 0
+
+        if current_index == 2 and role == 3:
+            self.switch_page(0)
+        elif current_index > 0:
             self.switch_page(current_index - 1)
 
     def update_title_and_back_button(self, index):
@@ -1103,15 +1110,12 @@ class MainWindow(QMainWindow):
                 self.list_layout.addWidget(create_card(product, self))
 
     def setup_role_interface(self):
-        # Сначала скрываем ВСЕ кнопки
         self.orders_button.hide()
         self.order_button.hide()
         self.add_order_button.hide()
         self.add_order_button_adm.hide()
         self.edit_order_button.hide()
         self.delete_order_button.hide()
-        
-        # Настраиваем роли
         if self.role_id == 1:
             self.orders_button.show()
             self.add_order_button_adm.show()
@@ -1125,7 +1129,6 @@ class MainWindow(QMainWindow):
             self.role_stack.setCurrentIndex(0)
             self.title_label.setText("Сад и огород — Менеджер")
         elif self.role_id == 3:
-            # Клиенту НЕ показываем кнопку "Заказы", только корзину
             self.order_button.show()
             self.title_label.setText("Сад и огород — Клиент")
         else:
