@@ -21,5 +21,5 @@
 1. Установите PostgreSQL 18.6, создайте БД `sad_i_ogorod`.
 2. Выполните `db/sad_i_ogorod.sql` в pgAdmin.
 3. Установите зависимости: `pip install -r requirements.txt`.
-4. Запустите: `python src/main.py`.
+4. Запустите: `python main.py`.
 
