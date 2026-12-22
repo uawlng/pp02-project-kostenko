@@ -60,7 +60,7 @@ class LoginWindow(QWidget):
             return
 
         self.user_id = result[0]
-        self.role_id = result[1] # ИСПРАВЛЕНО: здесь уже число, поэтому маппинг не нужен
+        self.role_id = result[1] 
         last_name, first_name, middle_name = result[2], result[3], result[4]
 
         if middle_name:
